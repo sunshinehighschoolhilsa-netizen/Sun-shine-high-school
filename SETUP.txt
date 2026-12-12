@@ -1,0 +1,19 @@
+SUNSHINE HIGH SCHOOL — MOBILE SETUP
+
+IMPORTANT
+This is a real website starter, but it is NOT live or secured until you connect Supabase and deploy it. Do not use the old demo password 1234. Use a unique password for your own account. Never share passwords or Supabase secret/service_role keys.
+
+1) Create a free Supabase project at https://supabase.com/dashboard using your school Gmail.
+2) Open SQL Editor > New query. Copy all contents of schema.sql into it and press Run.
+3) Open Project Settings > API. Copy Project URL and anon/public key.
+4) Edit config.js and replace YOUR_SUPABASE_PROJECT_URL and YOUR_SUPABASE_ANON_KEY with those values. Do not use the service_role/secret key.
+5) In Supabase Authentication > Users, create your own user with your email and a strong password. Confirm the email if prompted.
+6) In SQL Editor, run this command after replacing the email:
+   update public.profiles set role='super_admin' where lower(email)=lower('YOUR-EMAIL@example.com');
+7) To add another Admin: create that person's Auth user in Supabase Authentication > Users. Then sign in to the website as Super Admin and enter their email under Admin Management.
+8) Upload the contents of this folder to a GitHub repository, then import that repository in Vercel and deploy. Add a custom domain later if desired.
+
+SECURITY NOTES
+- The public anon key is designed to be used in browser code; the service_role key is secret and must never be placed in this folder or shared.
+- Never publish real student personal data, phone numbers, addresses, marks, or photos without school authorization and appropriate consent.
+- This starter currently supports publishing and viewing notices. It does not yet include photo uploads, student records, attendance, fee payments, or editing/deleting notices.
